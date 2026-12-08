@@ -260,7 +260,7 @@ details.cv[open] summary::after { transform: rotate(45deg); }
 .c-ico .ico { position: relative; width: 26px; height: 26px; }
 .contact-box .label { font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 4px; }
 .contact-box .value { font-family: var(--font-mono); font-size: 1rem; overflow-wrap: anywhere; user-select: all; }
-@media (min-width: 700px) { .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .contact-box.tt { grid-column: 1 / -1; } }
+@media (min-width: 700px) { .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .row-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
 .small-btn { font: inherit; font-size: 0.9rem; font-weight: 500; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; text-decoration: none; display: inline-block; transition: transform 0.2s; }
 .small-btn:hover { transform: translateY(-2px); }
@@ -797,6 +797,14 @@ dialog.gal button:focus-visible { outline: 2px solid var(--ink-accent); outline-
           <p class="value">tiktok.com/@amrnettech</p>
           <div class="row-actions">
             <a class="small-btn fill" href="https://www.tiktok.com/@amrnettech" target="_blank" rel="noopener noreferrer">Open TikTok</a>
+          </div>
+        </div>
+        <div class="contact-box reveal" style="--ci:var(--c1); --d:.5s">
+          <span class="c-ico"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg></span>
+          <p class="label">Facebook</p>
+          <p class="value">facebook.com/share/1E73QJ32ag</p>
+          <div class="row-actions">
+            <a class="small-btn fill" href="https://www.facebook.com/share/1E73QJ32ag/" target="_blank" rel="noopener noreferrer">Open Facebook</a>
           </div>
         </div>
       </div>
