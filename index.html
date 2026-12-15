@@ -583,6 +583,26 @@ dialog.gal button:focus-visible { outline: 2px solid var(--ink-accent); outline-
             <div class="gal-row"><button class="gal-btn" type="button" data-gallery="ad"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><span>View images</span><span class="n">42</span></button><button class="gal-btn" type="button" id="vid-open"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.500v5l4.500-2.500z"/></svg><span>Watch video</span></button></div>
           </div>
         </article>
+        <article class="proj reveal" style="--ci:var(--c1)">
+          <svg class="art" viewBox="0 0 240 180" role="img" aria-label="Diagram of three disks combined into one volume">
+            <g class="ln2"><path d="M60 50 V84"/><path d="M120 50 V84"/><path d="M180 50 V84"/></g>
+            <rect class="nd" x="34" y="24" width="52" height="26" rx="6"/><text class="lbl-in" x="60" y="41" text-anchor="middle">Disk 1</text>
+            <rect class="nd" x="94" y="24" width="52" height="26" rx="6"/><text class="lbl-in" x="120" y="41" text-anchor="middle">Disk 2</text>
+            <rect class="nd" x="154" y="24" width="52" height="26" rx="6"/><text class="lbl-in" x="180" y="41" text-anchor="middle">Disk 3</text>
+            <rect class="zone" x="34" y="84" width="172" height="34" rx="8"/><text class="lbl-in" x="120" y="105" text-anchor="middle">RAID-5 volume</text>
+            <circle class="pk" r="3"><animateMotion dur="2.2s" repeatCount="indefinite" path="M60,50 L60,84"/></circle>
+            <circle class="pk" r="3"><animateMotion dur="2.2s" begin="0.5s" repeatCount="indefinite" path="M120,50 L120,84"/></circle>
+            <circle class="pk" r="3"><animateMotion dur="2.2s" begin="1s" repeatCount="indefinite" path="M180,50 L180,84"/></circle>
+          </svg>
+          <div>
+            <div class="meta-line"><span class="badge">Systems</span><span class="when">Windows Server 2022 on VMware Workstation, 2026</span></div>
+            <h3>Windows Server Storage Lab</h3>
+            <p>Disk Management and DiskPart on Windows Server 2022: primary, extended and logical partitions, then dynamic spanned, striped, mirrored and RAID-5 volumes across three virtual disks.</p>
+            <ul class="tags"><li>Windows Server 2022</li><li>DiskPart</li><li>Dynamic disks</li><li>Spanned</li><li>Striped</li><li>Mirrored</li><li>RAID-5</li><li>VMware</li></ul>
+            <div class="gal-row"><button class="gal-btn" type="button" data-gallery="ds"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><span>View images</span><span class="n">13</span></button></div>
+          </div>
+        </article>
+
 
         <article class="proj reveal" style="--ci:var(--c4)">
           <svg class="art" viewBox="0 0 240 180" role="img" aria-label="Sketch of a tourism booking website with a skyline, a plane and two destination cards">
@@ -1093,6 +1113,30 @@ dialog.gal button:focus-visible { outline: 2px solid var(--ink-accent); outline-
         ,{ name: 'Connectivity tests', items: [
           ['fc-32', 'BR1 IT PC: ping to an HQ address, 4 of 4 replies, 0% loss'],
           ['fc-33', 'BR1 IT PC: ping then tracert to HQ, 5 hops, trace complete']
+        ] }
+      ]
+    },
+    ds: {
+      title: 'Windows Server Storage: Disk Management',
+      albums: [
+        { name: 'Partitions with DiskPart', items: [
+          ['ds-01', 'DiskPart: select disk 1, list disk, then create a primary partition'],
+          ['ds-02', 'DiskPart: primary partition, quick format, extended partition and a logical drive'],
+          ['ds-03', 'DiskPart: repeating the partition steps, then clean to wipe the disk'],
+          ['ds-04', 'Disk Management: Disk 1 with primary partitions and logical drives in an extended partition'],
+          ['ds-05', 'Testing a new volume: files created on it and the free space left on the disk']
+        ] },
+        { name: 'Dynamic volumes', items: [
+          ['ds-06', 'Disks 1, 2 and 3 converted to dynamic and online'],
+          ['ds-07', 'New Spanned Volume wizard: three disks with different sizes selected'],
+          ['ds-08', 'Spanned volume (I:) in Disk Management and File Explorer'],
+          ['ds-09', 'Spanned (I:) and Striped (J:) layout across the three disks'],
+          ['ds-10', 'Striped volume (J:) created with equal slices on each disk'],
+          ['ds-11', 'Mirrored volume (K:) across two disks'],
+          ['ds-12', 'RAID-5 volume (L:) across three disks']
+        ] },
+        { name: 'Reset', items: [
+          ['ds-13', 'Disks cleaned back to unallocated for a fresh start']
         ] }
       ]
     },
