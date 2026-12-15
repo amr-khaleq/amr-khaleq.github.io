@@ -614,9 +614,9 @@ dialog.gal button:focus-visible { outline: 2px solid var(--ink-accent); outline-
           <div>
             <div class="meta-line"><span class="badge">Systems</span><span class="when">Windows Server 2022 and Windows 10 on VMware Workstation, 2026</span></div>
             <h3>File Server and Group Policy Lab</h3>
-            <p>A shared Data folder on the domain controller, with share permissions for HR-Groups (read only) and Domain Admins (full control). A Group Policy then maps the share as a drive for the HR OU and sets a desktop wallpaper from a second shared folder, tested on a Windows 10 client. It also covers Shadow Copies and Previous Versions, with a scheduled snapshot and a folder restore.</p>
-            <ul class="tags"><li>File sharing</li><li>Share permissions</li><li>Group Policy</li><li>Drive Maps</li><li>Wallpaper GPO</li><li>Shadow Copies</li><li>Windows 10</li></ul>
-            <div class="gal-row"><button class="gal-btn" type="button" data-gallery="fs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><span>View images</span><span class="n">35</span></button></div>
+            <p>A shared Data folder on the domain controller, with share permissions for HR-Groups (read only) and Domain Admins (full control). A Group Policy then maps the share as a drive for the HR OU and sets a desktop wallpaper from a second shared folder, tested on a Windows 10 client. It also covers Shadow Copies and Previous Versions, with a scheduled snapshot and a folder restore, plus NTFS permissions on a Public folder and a 1 GB disk quota.</p>
+            <ul class="tags"><li>File sharing</li><li>Share permissions</li><li>Group Policy</li><li>Drive Maps</li><li>Wallpaper GPO</li><li>Shadow Copies</li><li>NTFS permissions</li><li>Disk quota</li><li>Windows 10</li></ul>
+            <div class="gal-row"><button class="gal-btn" type="button" data-gallery="fs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><span>View images</span><span class="n">47</span></button></div>
           </div>
         </article>
 
@@ -1206,7 +1206,23 @@ dialog.gal button:focus-visible { outline: 2px solid var(--ink-accent); outline-
         ] },
         { name: 'Public share permissions', items: [
           ['fs-34', 'Public share on volume B: adding Domain Admins'],
-          ['fs-35', 'Share permissions: Domain Admins with Full Control']
+          ['fs-35', 'Share permissions: Domain Admins with Full Control'],
+          ['fs-36', 'Adding Domain Users to the Public share'],
+          ['fs-37', 'Share permissions: Domain Admins and Domain Users (Change and Read)']
+        ] },
+        { name: 'NTFS permissions', items: [
+          ['fs-38', 'NTFS permission entry: Domain Admins with Full control'],
+          ['fs-39', 'NTFS permission entry: Domain Users with Modify'],
+          ['fs-40', 'Advanced permissions for Domain Users, Delete not allowed'],
+          ['fs-41', 'Blocking inheritance on the Public folder'],
+          ['fs-42', 'Advanced permissions after adjusting Delete and Read permissions']
+        ] },
+        { name: 'Drive map and disk quota', items: [
+          ['fs-43', 'Drive Maps item for \\PDC\Public as drive Y:'],
+          ['fs-44', 'Windows 10 client: public (Y:) mapped by policy'],
+          ['fs-45', 'Disk quota on volume B: limit 1 GB, warning at 750 MB'],
+          ['fs-46', 'Disk Quota confirmation to enable the quota system'],
+          ['fs-47', 'Windows 10 client: public (Y:) now shows a 1.00 GB size']
         ] }
       ]
     },
