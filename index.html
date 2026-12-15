@@ -602,6 +602,24 @@ dialog.gal button:focus-visible { outline: 2px solid var(--ink-accent); outline-
             <div class="gal-row"><button class="gal-btn" type="button" data-gallery="ds"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><span>View images</span><span class="n">13</span></button></div>
           </div>
         </article>
+        <article class="proj reveal" style="--ci:var(--c2)">
+          <svg class="art" viewBox="0 0 240 180" role="img" aria-label="Diagram of a file server sharing a folder with two clients">
+            <g class="ln2"><path d="M120 66 V104"/><path d="M120 104 H56 V126"/><path d="M120 104 H184 V126"/></g>
+            <rect class="nd" x="80" y="30" width="80" height="36" rx="8"/><text class="lbl-in" x="120" y="52" text-anchor="middle">PDC \\Data</text>
+            <rect class="nd" x="26" y="126" width="60" height="26" rx="6"/><text class="lbl-in" x="56" y="143" text-anchor="middle">HR PC</text>
+            <rect class="nd" x="154" y="126" width="60" height="26" rx="6"/><text class="lbl-in" x="184" y="143" text-anchor="middle">Win 10</text>
+            <circle class="pk" r="3"><animateMotion dur="2.4s" repeatCount="indefinite" path="M120,66 L120,104 L56,104 L56,126"/></circle>
+            <circle class="pk" r="3"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M120,66 L120,104 L184,104 L184,126"/></circle>
+          </svg>
+          <div>
+            <div class="meta-line"><span class="badge">Systems</span><span class="when">Windows Server 2022 and Windows 10 on VMware Workstation, 2026</span></div>
+            <h3>File Server and Group Policy Lab</h3>
+            <p>A shared Data folder on the domain controller, with share permissions for HR-Groups (read only) and Domain Admins (full control). A Group Policy then maps the share as a drive for the HR OU and sets a desktop wallpaper from a second shared folder, tested on a Windows 10 client.</p>
+            <ul class="tags"><li>File sharing</li><li>Share permissions</li><li>Group Policy</li><li>Drive Maps</li><li>Wallpaper GPO</li><li>Windows 10</li></ul>
+            <div class="gal-row"><button class="gal-btn" type="button" data-gallery="fs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><span>View images</span><span class="n">23</span></button></div>
+          </div>
+        </article>
+
 
 
         <article class="proj reveal" style="--ci:var(--c4)">
@@ -1137,6 +1155,42 @@ dialog.gal button:focus-visible { outline: 2px solid var(--ink-accent); outline-
         ] },
         { name: 'Reset', items: [
           ['ds-13', 'Disks cleaned back to unallocated for a fresh start']
+        ] }
+      ]
+    },
+    fs: {
+      title: 'File Server and Group Policy Lab',
+      albums: [
+        { name: 'Shared folder and permissions', items: [
+          ['fs-01', 'Data folder on the server volume (E:)'],
+          ['fs-02', 'Advanced Sharing: Data shared, HR-Groups with Read only'],
+          ['fs-03', 'Share permissions: Domain Admins with Full Control'],
+          ['fs-04', 'Share permissions: HR-Groups with Read only'],
+          ['fs-05', 'Share permissions confirmed, with the Windows 10 VM open in the next tab']
+        ] },
+        { name: 'Access from Windows 10', items: [
+          ['fs-06', 'Windows 10 client: Run box with the \\PDC\Data path'],
+          ['fs-07', 'The shared Data folder opens and lists 12 files'],
+          ['fs-08', 'Run box on the client again, same share path'],
+          ['fs-09', 'Data share opened from the client'],
+          ['fs-10', 'Browsing Network, PDC and the Data share'],
+          ['fs-11', 'Map Network Drive wizard pointing to the Data share'],
+          ['fs-12', 'Data share mapped as drive O: in This PC'],
+          ['fs-13', 'Files listed inside the mapped drive']
+        ] },
+        { name: 'Drive map by Group Policy', items: [
+          ['fs-14', 'Group Policy Management: File share Data - HR GPO, Drive Maps preference'],
+          ['fs-15', 'Drive Maps item K: pointing to the Data share, labelled File Share'],
+          ['fs-16', 'Client after the policy: File Share (K:) next to the manual Data drive']
+        ] },
+        { name: 'Wallpaper policy from a share', items: [
+          ['fs-17', 'HR OU and its linked GPOs'],
+          ['fs-18', 'New GPO dialog for the wallpaper policy'],
+          ['fs-19', 'bg folder shared with HR-Groups'],
+          ['fs-20', 'Desktop Wallpaper policy before configuring'],
+          ['fs-21', 'Desktop Wallpaper enabled with a UNC path to the image, style Center'],
+          ['fs-22', 'This PC after the policies: K: and Z: both labelled File Share'],
+          ['fs-23', 'gpupdate /force on the client completes successfully']
         ] }
       ]
     },
