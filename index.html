@@ -614,9 +614,9 @@ dialog.gal button:focus-visible { outline: 2px solid var(--ink-accent); outline-
           <div>
             <div class="meta-line"><span class="badge">Systems</span><span class="when">Windows Server 2022 and Windows 10 on VMware Workstation, 2026</span></div>
             <h3>File Server and Group Policy Lab</h3>
-            <p>A shared Data folder on the domain controller, with share permissions for HR-Groups (read only) and Domain Admins (full control). A Group Policy then maps the share as a drive for the HR OU and sets a desktop wallpaper from a second shared folder, tested on a Windows 10 client.</p>
-            <ul class="tags"><li>File sharing</li><li>Share permissions</li><li>Group Policy</li><li>Drive Maps</li><li>Wallpaper GPO</li><li>Windows 10</li></ul>
-            <div class="gal-row"><button class="gal-btn" type="button" data-gallery="fs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><span>View images</span><span class="n">23</span></button></div>
+            <p>A shared Data folder on the domain controller, with share permissions for HR-Groups (read only) and Domain Admins (full control). A Group Policy then maps the share as a drive for the HR OU and sets a desktop wallpaper from a second shared folder, tested on a Windows 10 client. It also covers Shadow Copies and Previous Versions, with a scheduled snapshot and a folder restore.</p>
+            <ul class="tags"><li>File sharing</li><li>Share permissions</li><li>Group Policy</li><li>Drive Maps</li><li>Wallpaper GPO</li><li>Shadow Copies</li><li>Windows 10</li></ul>
+            <div class="gal-row"><button class="gal-btn" type="button" data-gallery="fs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><span>View images</span><span class="n">35</span></button></div>
           </div>
         </article>
 
@@ -1191,6 +1191,22 @@ dialog.gal button:focus-visible { outline: 2px solid var(--ink-accent); outline-
           ['fs-21', 'Desktop Wallpaper enabled with a UNC path to the image, style Center'],
           ['fs-22', 'This PC after the policies: K: and Z: both labelled File Share'],
           ['fs-23', 'gpupdate /force on the client completes successfully']
+        ] },
+        { name: 'Shadow copies and restore', items: [
+          ['fs-24', 'Shadow Copies tab: volume A: with shadow copies disabled'],
+          ['fs-25', 'Shadow copies enabled, two copies created on volume A:'],
+          ['fs-26', 'Shadow copy schedule: weekly, Mon to Thu plus Sat and Sun'],
+          ['fs-27', 'Previous Versions tab listing the two shadow copies'],
+          ['fs-28', 'Earlier version of volume A: opened (2 files)'],
+          ['fs-29', 'Volume A: with a new text file added (3 items)'],
+          ['fs-30', 'This PC with volume A: selected'],
+          ['fs-31', 'Restore confirmation for the previous version'],
+          ['fs-32', 'Folder restored to the previous version'],
+          ['fs-33', 'Volume A: after the restore step']
+        ] },
+        { name: 'Public share permissions', items: [
+          ['fs-34', 'Public share on volume B: adding Domain Admins'],
+          ['fs-35', 'Share permissions: Domain Admins with Full Control']
         ] }
       ]
     },
