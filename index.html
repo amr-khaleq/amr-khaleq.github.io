@@ -614,11 +614,30 @@ dialog.gal button:focus-visible { outline: 2px solid var(--ink-accent); outline-
           <div>
             <div class="meta-line"><span class="badge">Systems</span><span class="when">Windows Server 2022 and Windows 10 on VMware Workstation, 2026</span></div>
             <h3>File Server and Group Policy Lab</h3>
-            <p>A shared Data folder on the domain controller, with share permissions for HR-Groups (read only) and Domain Admins (full control). A Group Policy then maps the share as a drive for the HR OU and sets a desktop wallpaper from a second shared folder, tested on a Windows 10 client. It also covers Shadow Copies and Previous Versions, with a scheduled snapshot and a folder restore, plus NTFS permissions on a Public folder and a 1 GB disk quota. File Server Resource Manager adds a 2 GB hard quota, file screening and storage reports on the shared folder.</p>
-            <ul class="tags"><li>File sharing</li><li>Share permissions</li><li>Group Policy</li><li>Drive Maps</li><li>Wallpaper GPO</li><li>Shadow Copies</li><li>NTFS permissions</li><li>Disk quota</li><li>Deny permissions</li><li>FSRM</li><li>File screening</li><li>Storage reports</li><li>Windows 10</li></ul>
-            <div class="gal-row"><button class="gal-btn" type="button" data-gallery="fs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><span>View images</span><span class="n">76</span></button></div>
+            <p>A shared Data folder on the domain controller, with share permissions for HR-Groups (read only) and Domain Admins (full control). A Group Policy then maps the share as a drive for the HR OU and sets a desktop wallpaper from a second shared folder, tested on a Windows 10 client. It also covers Shadow Copies and Previous Versions, with a scheduled snapshot and a folder restore, plus NTFS permissions on a Public folder, a Deny rule and a 1 GB NTFS disk quota.</p>
+            <ul class="tags"><li>File sharing</li><li>Share permissions</li><li>Group Policy</li><li>Drive Maps</li><li>Wallpaper GPO</li><li>Shadow Copies</li><li>NTFS permissions</li><li>Disk quota</li><li>Deny permissions</li><li>Windows 10</li></ul>
+            <div class="gal-row"><button class="gal-btn" type="button" data-gallery="fs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><span>View images</span><span class="n">58</span></button></div>
           </div>
         </article>
+        <article class="proj reveal" style="--ci:var(--c3)">
+          <svg class="art" viewBox="0 0 240 180" role="img" aria-label="Diagram of a quota meter and a file screen on a shared folder">
+            <rect class="nd" x="70" y="24" width="100" height="34" rx="8"/><text class="lbl-in" x="120" y="45" text-anchor="middle">E:\Data</text>
+            <g class="ln2"><path d="M120 58 V84"/><path d="M120 84 H60 V108"/><path d="M120 84 H180 V108"/></g>
+            <rect class="nd" x="20" y="108" width="80" height="30" rx="6"/><text class="lbl-in" x="60" y="127" text-anchor="middle">Quota 2 GB</text>
+            <rect class="nd" x="140" y="108" width="80" height="30" rx="6"/><text class="lbl-in" x="180" y="127" text-anchor="middle">File screen</text>
+            <rect class="nd" x="70" y="150" width="100" height="22" rx="6"/><text class="lbl-in" x="120" y="165" text-anchor="middle">Reports</text>
+            <circle class="pk" r="3"><animateMotion dur="2.4s" repeatCount="indefinite" path="M120,58 L120,84 L60,84 L60,108"/></circle>
+            <circle class="pk" r="3"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M120,58 L120,84 L180,84 L180,108"/></circle>
+          </svg>
+          <div>
+            <div class="meta-line"><span class="badge">Systems</span><span class="when">Windows Server 2022 and Windows 10 on VMware Workstation, 2026</span></div>
+            <h3>File Server Resource Manager and Quotas</h3>
+            <p>Storage control on the shared Data folder: an NTFS disk quota with warning and limit levels, then File Server Resource Manager with a 2 GB hard quota saved as a template, active file screening for audio, video and executable files, and storage reports such as Duplicate Files. Checked from a Windows 10 client.</p>
+            <ul class="tags"><li>Disk quota</li><li>FSRM</li><li>Hard quota</li><li>Quota template</li><li>File screening</li><li>Storage reports</li><li>Windows Server 2022</li></ul>
+            <div class="gal-row"><button class="gal-btn" type="button" data-gallery="fq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><span>View images</span><span class="n">18</span></button></div>
+          </div>
+        </article>
+
 
 
 
@@ -1224,13 +1243,6 @@ dialog.gal button:focus-visible { outline: 2px solid var(--ink-accent); outline-
           ['fs-46', 'Disk Quota confirmation to enable the quota system'],
           ['fs-47', 'Windows 10 client: public (Y:) now shows a 1.00 GB size']
         ] },
-        { name: 'Disk quota in action', items: [
-          ['fs-48', 'public (Y:) selected, with the 1 GB quota applied'],
-          ['fs-49', 'Copy blocked: not enough space on public (105 MB free)'],
-          ['fs-50', 'Quota Entries for volume B: one user at 89% of the 1 GB limit'],
-          ['fs-51', 'Quota raised to 2 GB with a 1750 MB warning level'],
-          ['fs-52', 'public (Y:) now shows 1.10 GB free of 2.00 GB']
-        ] },
         { name: 'NTFS permissions on Data', items: [
           ['fs-53', 'Advanced Security Settings for Data: current permission entries'],
           ['fs-54', 'Adding Domain Admins to the Data folder permissions'],
@@ -1243,6 +1255,18 @@ dialog.gal button:focus-visible { outline: 2px solid var(--ink-accent); outline-
           ['fs-61', 'New permission entry with nothing ticked'],
           ['fs-62', 'Deny entry for HR-Groups: Delete and Delete subfolders and files'],
           ['fs-63', 'Windows 10 client: File Access Denied when changing a file']
+        ] }
+      ]
+    },
+    fq: {
+      title: 'File Server Resource Manager and Quotas',
+      albums: [
+        { name: 'Disk quota in action', items: [
+          ['fs-48', 'public (Y:) selected, with the 1 GB quota applied'],
+          ['fs-49', 'Copy blocked: not enough space on public (105 MB free)'],
+          ['fs-50', 'Quota Entries for volume B: one user at 89% of the 1 GB limit'],
+          ['fs-51', 'Quota raised to 2 GB with a 1750 MB warning level'],
+          ['fs-52', 'public (Y:) now shows 1.10 GB free of 2.00 GB']
         ] },
         { name: 'FSRM: quotas', items: [
           ['fs-64', 'Installing File Server Resource Manager from Add Roles and Features'],
