@@ -632,9 +632,9 @@ dialog.gal button:focus-visible { outline: 2px solid var(--ink-accent); outline-
           <div>
             <div class="meta-line"><span class="badge">Systems</span><span class="when">Windows Server 2022 and Windows 10 on VMware Workstation, 2026</span></div>
             <h3>File Server Resource Manager and Quotas</h3>
-            <p>Storage control on the shared Data folder: an NTFS disk quota with warning and limit levels, then File Server Resource Manager with a 2 GB hard quota saved as a template, active file screening for audio, video and executable files, and storage reports such as Duplicate Files. Checked from a Windows 10 client.</p>
-            <ul class="tags"><li>Disk quota</li><li>FSRM</li><li>Hard quota</li><li>Quota template</li><li>File screening</li><li>Storage reports</li><li>Windows Server 2022</li></ul>
-            <div class="gal-row"><button class="gal-btn" type="button" data-gallery="fq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><span>View images</span><span class="n">18</span></button></div>
+            <p>Storage control on the shared Data folder: an NTFS disk quota with warning and limit levels, then File Server Resource Manager with a 2 GB hard quota saved as a template, active file screening for audio, video and executable files, and storage reports such as Duplicate Files. It also shows per-user home folders shared as Home$ and linked from Active Directory, with an auto-apply quota that gives every user folder a 2 GB limit. Checked from a Windows 10 client.</p>
+            <ul class="tags"><li>Disk quota</li><li>FSRM</li><li>Hard quota</li><li>Quota template</li><li>File screening</li><li>Storage reports</li><li>Home folders</li><li>Auto-apply quota</li><li>Windows Server 2022</li></ul>
+            <div class="gal-row"><button class="gal-btn" type="button" data-gallery="fq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><span>View images</span><span class="n">27</span></button></div>
           </div>
         </article>
 
@@ -1286,6 +1286,17 @@ dialog.gal button:focus-visible { outline: 2px solid var(--ink-accent); outline-
           ['fs-74', 'Generate Storage Reports and the report scope E:\\Data'],
           ['fs-75', 'Storage reports generated in the Interactive folder'],
           ['fs-76', 'Duplicate Files Report for E:\\Data']
+        ] },
+        { name: 'Home folders and auto-apply quota', items: [
+          ['fs-77', 'Sharing the Home folder as Home$ with Domain Users (Change and Read)'],
+          ['fs-78', 'Advanced Security Settings for the Home folder: current entries'],
+          ['fs-79', 'HR OU in Active Directory Users and Computers'],
+          ['fs-80', 'Profile tab of a user: home folder Z: mapped to the Home$ share'],
+          ['fs-81', 'Windows 10 client: home drive Z: before the quota (18.9 GB free of 19.5 GB)'],
+          ['fs-82', 'FSRM Create Quota: browsing to the Home folder with one subfolder per user'],
+          ['fs-83', 'Edit Auto Apply Quota on H:\\Home from the 2 GB template, with the update prompt'],
+          ['fs-84', 'gpupdate completes on the Windows 10 client'],
+          ['fs-85', 'Home drive Z: now shows a 2.00 GB size after the quota']
         ] }
       ]
     },
