@@ -652,9 +652,9 @@ dialog.gal button:focus-visible { outline: 2px solid var(--ink-accent); outline-
           <div>
             <div class="meta-line"><span class="badge">Systems</span><span class="when">Windows Server 2022 on VMware Workstation, 2026</span></div>
             <h3>DHCP Server on Windows Server 2022</h3>
-            <p>Installing the DHCP Server role on the domain controller and finishing the post-install wizard, which creates the DHCP security groups and authorizes the server in Active Directory. Then a new IPv4 scope for the 192.168.1.0/24 network: an address range from 192.168.1.30 to 192.168.1.240, an exclusion range, the default gateway 192.168.1.1, the Amr.local domain with DNS server 192.168.1.2, and activation of the scope.</p>
-            <ul class="tags"><li>DHCP</li><li>DHCP Scope</li><li>IP address range</li><li>Exclusions</li><li>Default gateway</li><li>DNS</li><li>Authorization</li><li>Active Directory</li><li>Windows Server 2022</li></ul>
-            <div class="gal-row"><button class="gal-btn" type="button" data-gallery="dhcp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><span>View images</span><span class="n">13</span></button></div>
+            <p>Installing the DHCP Server role on the domain controller and finishing the post-install wizard, which creates the DHCP security groups and authorizes the server in Active Directory. Then a new IPv4 scope for the 192.168.1.0/24 network: an address range from 192.168.1.30 to 192.168.1.240, an exclusion range, the default gateway 192.168.1.1, the Amr.local domain with DNS server 192.168.1.2, and activation of the scope. It is then tested from a Windows 10 client with ipconfig /release, /renew and /all, with the lease checked in the DHCP console, and finished with a reservation that always gives one client the address 192.168.1.100.</p>
+            <ul class="tags"><li>DHCP</li><li>DHCP Scope</li><li>IP address range</li><li>Exclusions</li><li>Default gateway</li><li>DNS</li><li>Authorization</li><li>Address reservation</li><li>ipconfig</li><li>Windows 10</li><li>Active Directory</li><li>Windows Server 2022</li></ul>
+            <div class="gal-row"><button class="gal-btn" type="button" data-gallery="dhcp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><span>View images</span><span class="n">21</span></button></div>
           </div>
         </article>
 
@@ -1345,6 +1345,18 @@ dialog.gal button:focus-visible { outline: 2px solid var(--ink-accent); outline-
           ['dh-11', 'Parent domain Amr.local and DNS server 192.168.1.2'],
           ['dh-12', 'Activating the scope now'],
           ['dh-13', 'Completing the New Scope Wizard']
+        ] },
+        { name: 'Testing from a Windows 10 client', items: [
+          ['dh-14', 'Windows 10 client: Network Connections shows Ethernet0 as an unidentified network'],
+          ['dh-15', 'ipconfig /release: Ethernet0 has no address'],
+          ['dh-16', 'ipconfig /renew: Ethernet0 gets 192.168.1.30 with the DNS suffix Amr.local'],
+          ['dh-17', 'ipconfig /all: DHCP Enabled is Yes'],
+          ['dh-18', 'ipconfig /all: address 192.168.1.30 leased for 8 days by the DHCP server 192.168.1.2'],
+          ['dh-19', 'Address Leases in the DHCP console: 192.168.1.30 for HR-PC1 and 192.168.1.31 for a second client']
+        ] },
+        { name: 'Address reservation', items: [
+          ['dh-20', 'New Reservation: HR-amr, IP 192.168.1.100, tied to the client MAC address'],
+          ['dh-21', 'ipconfig /renew: the client now gets the reserved address 192.168.1.100']
         ] }
       ]
     },
