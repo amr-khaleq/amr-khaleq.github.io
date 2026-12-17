@@ -637,6 +637,26 @@ dialog.gal button:focus-visible { outline: 2px solid var(--ink-accent); outline-
             <div class="gal-row"><button class="gal-btn" type="button" data-gallery="fq"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><span>View images</span><span class="n">31</span></button></div>
           </div>
         </article>
+        <article class="proj reveal" style="--ci:var(--c5)">
+          <svg class="art" viewBox="0 0 240 180" role="img" aria-label="Diagram of a DHCP server handing out IP addresses to three client computers">
+            <rect class="nd" x="70" y="20" width="100" height="34" rx="8"/><text class="lbl-in" x="120" y="41" text-anchor="middle">DHCP Server</text>
+            <g class="ln2"><path d="M120 54 V82"/><path d="M120 82 H44 V112"/><path d="M120 82 H196 V112"/><path d="M120 82 V112"/></g>
+            <rect class="nd" x="14" y="112" width="60" height="28" rx="6"/><text class="lbl-in" x="44" y="130" text-anchor="middle">PC 1</text>
+            <rect class="nd" x="90" y="112" width="60" height="28" rx="6"/><text class="lbl-in" x="120" y="130" text-anchor="middle">PC 2</text>
+            <rect class="nd" x="166" y="112" width="60" height="28" rx="6"/><text class="lbl-in" x="196" y="130" text-anchor="middle">PC 3</text>
+            <text class="lbl-in" x="120" y="165" text-anchor="middle">192.168.1.0/24</text>
+            <circle class="pk" r="3"><animateMotion dur="2.4s" repeatCount="indefinite" path="M120,54 L120,82 L44,82 L44,112"/></circle>
+            <circle class="pk" r="3"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite" path="M120,54 L120,112"/></circle>
+            <circle class="pk" r="3"><animateMotion dur="2.4s" begin="1.6s" repeatCount="indefinite" path="M120,54 L120,82 L196,82 L196,112"/></circle>
+          </svg>
+          <div>
+            <div class="meta-line"><span class="badge">Systems</span><span class="when">Windows Server 2022 on VMware Workstation, 2026</span></div>
+            <h3>DHCP Server on Windows Server 2022</h3>
+            <p>Installing the DHCP Server role on the domain controller and finishing the post-install wizard, which creates the DHCP security groups and authorizes the server in Active Directory. Then a new IPv4 scope for the 192.168.1.0/24 network: an address range from 192.168.1.30 to 192.168.1.240, an exclusion range, the default gateway 192.168.1.1, the Amr.local domain with DNS server 192.168.1.2, and activation of the scope.</p>
+            <ul class="tags"><li>DHCP</li><li>DHCP Scope</li><li>IP address range</li><li>Exclusions</li><li>Default gateway</li><li>DNS</li><li>Authorization</li><li>Active Directory</li><li>Windows Server 2022</li></ul>
+            <div class="gal-row"><button class="gal-btn" type="button" data-gallery="dhcp"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 9"/></svg><span>View images</span><span class="n">13</span></button></div>
+          </div>
+        </article>
 
 
 
@@ -1303,6 +1323,28 @@ dialog.gal button:focus-visible { outline: 2px solid var(--ink-accent); outline-
           ['fs-87', 'Block Inheritance prompt on the Roaming folder'],
           ['fs-88', 'Roaming folder permissions after disabling inheritance'],
           ['fs-89', 'User profile path set to the Roaming$ share, with the home folder on Z:']
+        ] }
+      ]
+    },
+    dhcp: {
+      title: 'DHCP Server on Windows Server 2022',
+      albums: [
+        { name: 'Installing and authorizing the role', items: [
+          ['dh-01', 'Add Roles and Features finishes installing the DHCP Server role, and the post-install wizard opens'],
+          ['dh-02', 'Authorizing the DHCP server in AD DS with the domain Administrator account'],
+          ['dh-03', 'Post-install summary: security groups created and DHCP server authorized'],
+          ['dh-04', 'Server Manager dashboard now lists DHCP next to AD DS, DNS and File and Storage Services']
+        ] },
+        { name: 'New scope wizard', items: [
+          ['dh-05', 'DHCP console on pdc.amr.local with no scope yet'],
+          ['dh-06', 'Welcome to the New Scope Wizard'],
+          ['dh-07', 'Naming the scope (OFFice Scope)'],
+          ['dh-08', 'IP range 192.168.1.30 to 192.168.1.240 with a /24 mask (255.255.255.0)'],
+          ['dh-09', 'Exclusion range 192.168.1.50 to 192.168.1.60'],
+          ['dh-10', 'Default gateway (router) 192.168.1.1'],
+          ['dh-11', 'Parent domain Amr.local and DNS server 192.168.1.2'],
+          ['dh-12', 'Activating the scope now'],
+          ['dh-13', 'Completing the New Scope Wizard']
         ] }
       ]
     },
