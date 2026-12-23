@@ -499,6 +499,80 @@ h2 { font-family: var(--f-disp); font-weight: 400; text-transform: uppercase; le
 
 @media (prefers-reduced-motion: reduce) { .dk-card, .proj-list.deck-on .proj.is-cur { transition: none; animation: none; } }
 
+/* ===== extras ===== */
+.sec-sub { color: var(--muted); max-width: 60ch; margin: 12px 0 0; }
+.journey { background: var(--bg); padding: 84px 0; }
+.journey .wrap, .ospf .wrap { max-width: 1100px; }
+.jn-box { margin-top: 32px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, #08192A, #061420); padding: 18px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35); }
+#jn-svg { width: 100%; height: auto; display: block; }
+#jn-svg .dev rect.body { fill: url(#dk-metal); stroke: #06101A; stroke-width: 2; }
+#jn-svg text { font-family: var(--font-mono); fill: #EAF4FA; }
+#jn-svg .sub { font-size: 11px; fill: #8FB3CC; letter-spacing: 0.08em; }
+#jn-svg .lnk { stroke: #1F4767; stroke-width: 6; stroke-linecap: round; }
+#jn-svg .lnk.hot { stroke: var(--ink-accent); filter: drop-shadow(0 0 6px rgba(79, 216, 255, 0.7)); }
+#jn-svg .pk { filter: drop-shadow(0 0 8px currentColor); }
+#jn-svg .tag { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; }
+.jn-info { margin: 10px 4px 14px; min-height: 92px; }
+.jn-info b { font: 400 clamp(1.6rem, 3.4vw, 2.3rem)/1 var(--f-disp); text-transform: uppercase; letter-spacing: 0.01em; color: var(--ink-fg); }
+.jn-info p { margin-top: 8px; color: var(--muted); max-width: 70ch; }
+.jn-steps { display: flex; flex-wrap: wrap; gap: 8px; }
+.jn-steps button { font: 500 0.82rem var(--font-mono); letter-spacing: 0.03em; color: var(--ink-muted); background: rgba(11, 43, 71, 0.55); border: 1px solid var(--ink-line); border-radius: 999px; padding: 9px 15px; cursor: pointer; transition: all 0.2s; min-height: 40px; }
+.jn-steps button:hover { color: var(--ink-fg); border-color: var(--ink-accent); }
+.jn-steps button[aria-pressed="true"] { background: var(--ink-accent); color: #04202C; border-color: var(--ink-accent); font-weight: 600; }
+.jn-ctl { margin-top: 14px; }
+.jn-play { font: 500 0.9rem var(--font-body); color: var(--ink-fg); background: transparent; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 999px; padding: 10px 20px; cursor: pointer; min-height: 44px; }
+.jn-play:hover { border-color: var(--ink-accent); background: rgba(255, 255, 255, 0.06); }
+.ospf .os-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 36px; margin-top: 32px; align-items: center; }
+#os-svg { width: 100%; height: auto; }
+#os-svg .zone { cursor: pointer; transition: fill-opacity 0.3s, stroke-width 0.3s; fill-opacity: 0.1; stroke-width: 1.6; stroke-dasharray: 5 5; animation: dash 3s linear infinite; }
+#os-svg .zone:hover { fill-opacity: 0.2; }
+#os-svg .zone.sel { fill-opacity: 0.3; stroke-width: 3; stroke-dasharray: none; animation: none; }
+#os-svg .zt { font: 600 13px var(--font-mono); fill: #EAF4FA; pointer-events: none; }
+#os-svg .zs { font: 500 10px var(--font-mono); fill: #8FB3CC; pointer-events: none; }
+#os-svg .rt { fill: #0E2A42; stroke-width: 1.8; }
+#os-svg .lk { stroke-width: 2; opacity: 0.8; }
+.os-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.os-tabs button { font: 500 0.82rem var(--font-mono); color: var(--ink-muted); background: rgba(11, 43, 71, 0.55); border: 1px solid var(--ink-line); border-radius: 999px; padding: 9px 15px; cursor: pointer; min-height: 40px; transition: all 0.2s; }
+.os-tabs button:hover { color: var(--ink-fg); }
+.os-tabs button[aria-pressed="true"] { color: #04202C; font-weight: 600; background: var(--tc, var(--ink-accent)); border-color: var(--tc, var(--ink-accent)); }
+.os-card { border: 1px solid var(--line); border-top: 4px solid var(--tc, var(--ink-accent)); background: var(--surface); border-radius: 14px; padding: 20px 22px; min-height: 230px; }
+.os-type { font: 500 0.72rem var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--tc, var(--ink-accent)); }
+.os-card h3 { font: 400 clamp(1.7rem, 3.4vw, 2.4rem)/1 var(--f-disp); text-transform: uppercase; margin: 8px 0 10px; }
+.os-card p { color: var(--muted); }
+.os-card ul { margin-top: 12px; display: grid; gap: 8px; }
+.os-card li { font-size: 0.92rem; color: var(--fg); padding-left: 16px; position: relative; }
+.os-card li::before { content: ""; position: absolute; left: 0; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: var(--tc, var(--ink-accent)); }
+@media (max-width: 820px) { .ospf .os-grid { grid-template-columns: 1fr; } }
+
+/* live terminal */
+.term-in { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-top: 1px solid #14324A; font: 400 0.82rem var(--font-mono); color: #4FD8FF; }
+.term-in input { flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: #EAF4FA; font: inherit; caret-color: #4FD8FF; }
+.term-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px 12px; }
+.term-chips button { font: 500 0.72rem var(--font-mono); color: #9DB8CC; background: #0B2B47; border: 1px solid #1F4767; border-radius: 999px; padding: 6px 11px; cursor: pointer; min-height: 32px; }
+.term-chips button:hover { color: #EAF4FA; border-color: #4FD8FF; }
+.term-body { max-height: 360px; overflow-y: auto; }
+.term-body .ln.out { animation: none; }
+
+/* certificates as devices */
+.cert-card { background: linear-gradient(180deg, #14283B, #0D1D2C 60%); border: 1px solid #2A4760; border-radius: 12px; padding-top: 34px; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 14px 30px rgba(0, 0, 0, 0.3); transition: transform 0.3s, border-color 0.3s; }
+.cert-card:hover { transform: translateY(-4px); border-color: var(--ink-accent); }
+.cert-card::before { content: ""; position: absolute; left: 14px; top: 12px; width: 44px; height: 8px; background: radial-gradient(circle, #3DE0A0 2.6px, transparent 3px) 0 0 / 11px 8px repeat-x; animation: ledsweep 2.4s linear infinite; -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent); mask-image: linear-gradient(90deg, #000 40%, transparent); -webkit-mask-size: 200% 100%; mask-size: 200% 100%; }
+.cert-card::after { content: ""; position: absolute; right: 14px; top: 11px; width: 44px; height: 10px; background: repeating-linear-gradient(90deg, #04080D 0 8px, transparent 8px 11px); border-radius: 2px; opacity: 0.8; }
+.cert-n { font-family: var(--f-serif) !important; font-style: italic; font-size: 1.5rem !important; color: var(--ink-accent) !important; }
+
+/* sound + copy */
+.dk-sound { font: 500 0.72rem var(--font-mono); letter-spacing: 0.1em; color: var(--muted); background: transparent; border: 1px solid var(--ink-line); border-radius: 999px; padding: 8px 12px; cursor: pointer; min-height: 36px; margin-left: 6px; }
+.dk-sound[aria-pressed="true"] { color: #04202C; background: var(--ink-accent); border-color: var(--ink-accent); }
+.copy-btn { font: inherit; font-size: 0.9rem; cursor: pointer; border-radius: 10px; padding: 10px 16px; min-height: 44px; color: var(--ink-fg); background: transparent; border: 1px solid var(--ink-line); margin-left: 8px; }
+.copy-btn:hover { border-color: var(--ink-accent); }
+.toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 30px); opacity: 0; background: var(--ink-accent); color: #04202C; font: 500 0.9rem var(--font-body); padding: 11px 20px; border-radius: 999px; z-index: 80; transition: all 0.35s; pointer-events: none; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.deck { overflow-x: clip; }
+.dk-ctl { flex-wrap: wrap; }
+.term-body .ln.out { white-space: pre-wrap; word-break: break-word; }
+html, body { overflow-x: clip; }
+
 </style></head><body>
 
 <header class="nav pill">
@@ -621,7 +695,37 @@ h2 { font-family: var(--f-disp); font-weight: 400; text-transform: uppercase; le
     </div>
   </section>
 
-  <section id="skills" class="band">
+  <section id="journey" class="journey" aria-label="Packet journey">
+    <div class="wrap">
+      <p class="eyebrow">R1# show dhcp lease</p>
+      <h2>A packet's journey</h2>
+      <p class="sec-sub">Follow a Windows 10 client getting its address from the Windows Server 2022 DHCP server in my lab. Pick a step, or press play.</p>
+      <div class="jn-box">
+        <svg id="jn-svg" viewBox="0 40 760 210" role="img" aria-label="A Windows 10 client, a switch and a DHCP server, with a packet travelling between them"></svg>
+        <div class="jn-info" aria-live="polite"><b id="jn-title"></b><p id="jn-text"></p></div>
+        <div class="jn-steps" id="jn-steps" role="group" aria-label="Steps"></div>
+        <div class="jn-ctl"><button type="button" class="jn-play" id="jn-play">Play all steps</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ospf" class="band ospf" aria-label="OSPF multi-area map">
+    <div class="wrap">
+      <p class="eyebrow">R1# show ip ospf</p>
+      <h2>Multi-area OSPF map</h2>
+      <p class="sec-sub">The layout of my multi-area labs: Area 0 in the middle and four areas around it. Pick an area.</p>
+      <div class="os-grid">
+        <svg id="os-svg" viewBox="0 0 640 420" role="img" aria-label="OSPF Area 0 backbone in the centre with Areas 1, 2, 3 and 4 around it"></svg>
+        <div class="os-side">
+          <div class="os-tabs" id="os-tabs" role="group" aria-label="Areas"></div>
+          <div class="os-card" aria-live="polite"><span class="os-type" id="os-type"></span><h3 id="os-name"></h3><p id="os-text"></p><ul id="os-list"></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+<section id="skills" class="band">
     <div class="wrap">
       <p class="eyebrow">R1# show skills</p>
       <h2>Skills</h2>
@@ -2121,6 +2225,168 @@ h2 { font-family: var(--f-disp); font-weight: 400; text-transform: uppercase; le
     window.addEventListener('pointerup', function (e) { if (sx === null) return; var dx = e.clientX - sx; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(e.clientY - sy)) { moved = true; go(cur + (dx < 0 ? 1 : -1)); setTimeout(function () { moved = false; }, 60); } sx = null; });
     var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(layout, 100); });
     layout(); requestAnimationFrame(layout);
+  })();
+})();
+
+</script>
+<script>
+(function () {
+  var NS = 'http://www.w3.org/2000/svg', reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+  function h(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
+
+  (function () { var n = document.querySelectorAll('.proj').length, c = document.querySelector('.stat .count[data-to="3"]'); if (c) { c.setAttribute('data-to', n); c.textContent = n; } })();
+  /* ---------- toast + copy email ---------- */
+  var toast = h('div', 'toast'); toast.setAttribute('role', 'status'); document.body.appendChild(toast);
+  function say(t) { toast.textContent = t; toast.classList.add('show'); clearTimeout(say.t); say.t = setTimeout(function () { toast.classList.remove('show'); }, 2000); }
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+    var addr = a.getAttribute('href').replace('mailto:', '').split('?')[0];
+    var b = h('button', 'copy-btn', 'Copy email'); b.type = 'button';
+    b.addEventListener('click', function () {
+      function ok() { say('Email copied: ' + addr); }
+      function fb() { var t = h('textarea'); t.value = addr; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); ok(); } catch (e) { say(addr); } t.remove(); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(addr).then(ok, fb); else fb();
+    });
+    a.parentNode.insertBefore(b, a.nextSibling);
+  });
+
+  /* ---------- sound toggle for the device deck ---------- */
+  (function () {
+    var ctl = document.querySelector('.dk-ctl'); if (!ctl) return;
+    var on = false, ac = null;
+    var btn = h('button', 'dk-sound', 'SOUND OFF'); btn.type = 'button'; btn.setAttribute('aria-pressed', 'false'); btn.setAttribute('aria-label', 'Toggle click sounds');
+    ctl.appendChild(btn);
+    function blip(f) {
+      if (!on) return; try {
+        ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+        var o = ac.createOscillator(), g = ac.createGain(); o.type = 'square'; o.frequency.setValueAtTime(f, ac.currentTime); o.frequency.exponentialRampToValueAtTime(f * 1.6, ac.currentTime + 0.05);
+        g.gain.setValueAtTime(0.05, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 0.09); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 0.1);
+      } catch (e) {}
+    }
+    btn.addEventListener('click', function () { on = !on; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.textContent = on ? 'SOUND ON' : 'SOUND OFF'; blip(520); });
+    document.querySelector('.deck').addEventListener('click', function (e) { if (e.target.closest('.dk-card, .dk-arrow, .dk-dots button')) blip(660); });
+    document.querySelector('.dk-stage').addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') blip(660); });
+    window.__blip = blip;
+  })();
+
+  /* ---------- packet journey ---------- */
+  (function () {
+    var svg = document.getElementById('jn-svg'); if (!svg) return;
+    var X = { c: 120, s: 380, v: 640 }, Y = 118;
+    var STEPS = [
+      { k: 'Discover', from: 'c', to: 'v', col: '#4FD8FF', t: 'DHCPDISCOVER', title: 'Discover', text: 'The Windows 10 client has no address yet, so it broadcasts a request. The switch passes it on and it reaches the DHCP server.' },
+      { k: 'Offer', from: 'v', to: 'c', col: '#FFB547', t: 'DHCPOFFER', title: 'Offer', text: 'The server offers a free address from the scope, 192.168.1.30 to 192.168.1.240, with the gateway 192.168.1.1 and the DNS server 192.168.1.2 for Amr.local.' },
+      { k: 'Request', from: 'c', to: 'v', col: '#4FD8FF', t: 'DHCPREQUEST', title: 'Request', text: 'The client asks to use the address it was offered.' },
+      { k: 'Acknowledge', from: 'v', to: 'c', col: '#3DE0A0', t: 'DHCPACK', title: 'Acknowledge', text: 'The server confirms the lease and the client configures itself. I checked the result on the client with ipconfig.' },
+      { k: 'Reservation', from: 'v', to: 'c', col: '#A78BFA', t: 'RESERVED', title: 'Address reservation', text: 'A reservation gives one client the same address every time, 192.168.1.100 in my lab, by matching its MAC address.' },
+      { k: 'MAC filter', from: 'c', to: 'v', col: '#FF7B9C', t: 'FILTERED', title: 'MAC address filter', text: 'With the MAC address filter on, the server only leases addresses to clients on the Allow list.', block: true }
+    ];
+    var d = el('defs', {}, svg);
+    function dev(x, name, sub, kind) {
+      var g = el('g', { class: 'dev' }, svg);
+      el('rect', { class: 'body', x: x - 80, y: Y - 56, width: 160, height: 112, rx: 12 }, g);
+      el('rect', { x: x - 80, y: Y - 56, width: 6, height: 112, rx: 3, fill: '#4FD8FF' }, g);
+      var t = el('text', { x: x, y: Y - 22, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 600 }, g); t.textContent = name;
+      var s = el('text', { x: x, y: Y - 6, 'text-anchor': 'middle', class: 'sub' }, g); s.textContent = sub;
+      var i, led;
+      if (kind === 'pc') { el('rect', { x: x - 36, y: Y + 6, width: 72, height: 34, rx: 4, fill: '#02121C', stroke: '#2B6E96' }, g); var o = el('text', { x: x, y: Y + 28, 'text-anchor': 'middle', 'font-size': 11, fill: '#4FD8FF', style: 'fill:#4FD8FF' }, g); o.textContent = 'ipconfig'; }
+      if (kind === 'sw') { for (i = 0; i < 8; i++) { el('rect', { x: x - 60 + i * 15.5, y: Y + 10, width: 12, height: 10, rx: 1.5, fill: '#04080D', stroke: '#8CA0B1' }, g); el('circle', { cx: x - 54 + i * 15.5, cy: Y + 28, r: 2, fill: i % 3 ? '#3DE0A0' : '#FFB547', class: 'jl' }, g); } }
+      if (kind === 'sv') { for (i = 0; i < 4; i++) { el('rect', { x: x - 60 + i * 31, y: Y + 6, width: 27, height: 30, rx: 3, fill: '#0A141D', stroke: '#6F8AA2' }, g); el('circle', { cx: x - 52 + i * 31, cy: Y + 30, r: 2, fill: '#3DE0A0', class: 'jl' }, g); } }
+    }
+    var l1 = el('line', { class: 'lnk', x1: X.c + 80, y1: Y, x2: X.s - 80, y2: Y }, svg), l2 = el('line', { class: 'lnk', x1: X.s + 80, y1: Y, x2: X.v - 80, y2: Y }, svg);
+    dev(X.c, 'Windows 10', 'CLIENT', 'pc'); dev(X.s, 'Switch', 'LAN', 'sw'); dev(X.v, 'DHCP server', 'WINDOWS SERVER 2022', 'sv');
+    var pk = el('g', { class: 'pk', style: 'color:#4FD8FF' }, svg), pc = el('circle', { r: 11, cx: 0, cy: 0, fill: '#4FD8FF' }, pk), pt = el('text', { class: 'tag', x: 0, y: -22, 'text-anchor': 'middle' }, pk); pt.textContent = '';
+    var pe = el('path', { d: 'M-5 -5 L5 5 M5 -5 L-5 5', stroke: '#fff', 'stroke-width': 2.4, 'stroke-linecap': 'round', opacity: 0 }, pk);
+    pk.setAttribute('transform', 'translate(' + X.c + ',' + (Y + 90) + ')');
+    var lane = Y + 90; el('line', { x1: X.c, y1: lane, x2: X.v, y2: lane, stroke: '#1F4767', 'stroke-dasharray': '5 6', 'stroke-width': 1.5 }, svg).setAttribute('opacity', '0.8');
+    var stepsEl = document.getElementById('jn-steps'), title = document.getElementById('jn-title'), text = document.getElementById('jn-text'), play = document.getElementById('jn-play');
+    var cur = -1, anim = null, timer = null, btns = [];
+    function show(i, auto) {
+      cur = i; var s = STEPS[i];
+      btns.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+      title.textContent = (i + 1) + '. ' + s.title; text.textContent = s.text;
+      pc.setAttribute('fill', s.col); pk.style.color = s.col; pt.textContent = s.t; pt.setAttribute('fill', s.col); pt.style.fill = s.col; pe.setAttribute('opacity', 0);
+      var a = X[s.from], b = X[s.to], sw = X.s; if (anim) anim.cancel();
+      l1.classList.add('hot'); l2.classList.add('hot'); setTimeout(function () { l1.classList.remove('hot'); l2.classList.remove('hot'); }, reduce ? 0 : 1900);
+      var end = s.block ? X.v - 96 : b + (b > a ? -92 : 92);
+      if (reduce) { pk.setAttribute('transform', 'translate(' + end + ',' + lane + ')'); if (s.block) pe.setAttribute('opacity', 1); return; }
+      var fr = [{ transform: 'translate(' + (a + (b > a ? 92 : -92)) + 'px,' + lane + 'px)' }, { transform: 'translate(' + sw + 'px,' + lane + 'px)', offset: 0.5 }, { transform: 'translate(' + end + 'px,' + lane + 'px)' }];
+      pk.setAttribute('transform', 'translate(' + end + ',' + lane + ')');
+      try { anim = pk.animate(fr, { duration: 1800, easing: 'cubic-bezier(.45,.05,.3,1)', fill: 'forwards' }); anim.onfinish = function () { if (s.block) pe.setAttribute('opacity', 1); }; } catch (e) {}
+      if (window.__blip) window.__blip(440 + i * 70);
+    }
+    STEPS.forEach(function (s, i) { var b = h('button', '', (i + 1) + ' ' + s.k); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', function () { stop(); show(i); }); stepsEl.appendChild(b); btns.push(b); });
+    function stop() { clearTimeout(timer); timer = null; play.textContent = 'Play all steps'; }
+    play.addEventListener('click', function () { if (timer) { stop(); return; } play.textContent = 'Stop'; var i = 0; (function run() { show(i); i++; if (i < STEPS.length) timer = setTimeout(run, 3300); else timer = setTimeout(stop, 3300); })(); });
+    show(0);
+    if ('IntersectionObserver' in window && !reduce) { var once = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { once.disconnect(); show(0); } }, { threshold: 0.4 }); once.observe(svg); }
+  })();
+
+  /* ---------- OSPF map ---------- */
+  (function () {
+    var svg = document.getElementById('os-svg'); if (!svg) return;
+    var A = [
+      { id: 0, name: 'Area 0', type: 'Backbone', col: '#4FB4F5', cx: 320, cy: 210, text: 'The backbone sits in the middle and every other area connects to it through an area border router.', list: ['On R1, show ip route lists O IA and O E2 routes.'] },
+      { id: 1, name: 'Area 1', type: 'Normal area', col: '#4FD8FF', cx: 120, cy: 85, vl: 'VLANs 10, 20', text: 'A normal area that learns all route types.', list: ['VLANs 10 and 20', 'R2 is the area border router between Area 0 and Area 1.'] },
+      { id: 2, name: 'Area 2', type: 'Stub area', col: '#FF9A4F', cx: 520, cy: 85, vl: 'VLANs 30, 40', text: 'A stub area: it does not take external routes.', list: ['VLANs 30 and 40', 'R3 shows Area 2 as a stub.'] },
+      { id: 4, name: 'Area 4', type: 'NSSA / totally NSSA', col: '#A78BFA', cx: 120, cy: 335, vl: 'VLANs 50, 60', text: 'A not-so-stubby area: it can still bring in external routes.', list: ['VLANs 50 and 60', 'R4 shows Area 4 as an NSSA, with type 7 translated to type 5.'] },
+      { id: 3, name: 'Area 3', type: 'Totally stubby area', col: '#3DE0A0', cx: 520, cy: 335, vl: 'VLANs 70, 80', text: 'A totally stubby area: only a default route comes in.', list: ['VLANs 70 and 80', 'R5 shows Area 3 as a stub and gets a default route from the area border router.'] }
+    ];
+    var zones = {}, tabs = document.getElementById('os-tabs');
+    A.forEach(function (a) { if (a.id) el('line', { class: 'lk', x1: 320, y1: 210, x2: a.cx, y2: a.cy, stroke: a.col }, svg); });
+    var pulses = [];
+    A.forEach(function (a) {
+      var rx = a.id ? 112 : 70, ry = a.id ? 66 : 70;
+      var z = el('ellipse', { class: 'zone', cx: a.cx, cy: a.cy, rx: rx, ry: ry, fill: a.col, stroke: a.col, tabindex: -1 }, svg); zones[a.id] = z;
+      z.addEventListener('click', function () { pick(a.id); });
+      var t = el('text', { class: 'zt', x: a.cx, y: a.cy + (a.id ? -22 : -34), 'text-anchor': 'middle' }, svg); t.textContent = a.name.toUpperCase();
+      var s = el('text', { class: 'zs', x: a.cx, y: a.cy + (a.id ? 46 : 52), 'text-anchor': 'middle' }, svg); s.textContent = a.vl || 'BACKBONE';
+      var n = a.id ? 2 : 3; for (var i = 0; i < n; i++) { var rx2 = a.cx + (i - (n - 1) / 2) * 44; el('rect', { class: 'rt', x: rx2 - 16, y: a.cy - 8, width: 32, height: 20, rx: 5, stroke: a.col }, svg); }
+      if (a.id) { var c = el('circle', { r: 4, fill: a.col }, svg); var m = el('animateMotion', { dur: (2 + a.id * 0.4) + 's', repeatCount: 'indefinite', path: 'M320,210 L' + a.cx + ',' + a.cy }, c); }
+      var b = h('button', '', a.name); b.type = 'button'; b.setAttribute('aria-pressed', 'false'); b.style.setProperty('--tc', a.col); b.addEventListener('click', function () { pick(a.id); }); tabs.appendChild(b); a.btn = b;
+    });
+    var ty = document.getElementById('os-type'), nm = document.getElementById('os-name'), tx = document.getElementById('os-text'), ls = document.getElementById('os-list'), card = document.querySelector('.os-card');
+    function pick(id) {
+      var a = A.filter(function (x) { return x.id === id; })[0];
+      A.forEach(function (x) { x.btn.setAttribute('aria-pressed', x.id === id ? 'true' : 'false'); zones[x.id].classList.toggle('sel', x.id === id); });
+      card.style.setProperty('--tc', a.col); ty.textContent = a.type; nm.textContent = a.name; tx.textContent = a.text; ls.innerHTML = '';
+      a.list.forEach(function (l) { ls.appendChild(h('li', '', l)); });
+    }
+    if (reduce) try { svg.pauseAnimations(); } catch (e) {}
+    pick(0);
+  })();
+
+  /* ---------- live terminal ---------- */
+  (function () {
+    var fig = document.getElementById('term'); if (!fig) return;
+    var body = fig.querySelector('.term-body'), cap = fig.querySelector('figcaption'); if (!body) return;
+    function projNames() { var o = []; document.querySelectorAll('.proj h3').forEach(function (x) { o.push(x.textContent.trim()); }); return o; }
+    var CMD = {
+      'help': function () { return ['Commands:', '  show ip ospf neighbor', '  show standby brief', '  show etherchannel summary', '  show skills', '  show projects', '  show contact', '  clear']; },
+      'show ip ospf neighbor': function () { return ['<span class="h">Neighbor ID  State     Intf</span>', '2.2.2.2      <span class="ok">FULL/DR</span>   Gi0/1', '3.3.3.3      <span class="ok">FULL/BDR</span>  Gi0/2']; },
+      'show standby brief': function () { return ['Gi0/0  Grp 1  <span class="ok">Active</span>  local']; },
+      'show etherchannel summary': function () { return ['Po1(<span class="ok">SU</span>)  LACP  Gi0/3(P) Gi0/4(P)']; },
+      'show skills': function () { var o = []; document.querySelectorAll('.skill-box').forEach(function (b) { var t = b.querySelector('h3'), c = []; b.querySelectorAll('.chips li').forEach(function (l) { c.push(l.textContent); }); o.push('<span class="h">' + t.textContent + '</span>: ' + c.join(', ')); }); return o; },
+      'show projects': function () { return projNames().map(function (n, i) { return (i + 1) + '. ' + n; }); },
+      'show contact': function () { var o = []; document.querySelectorAll('#contact a[href]').forEach(function (a) { var u = a.getAttribute('href'); if (/^(mailto:|https?:)/.test(u)) o.push(u.replace('mailto:', '')); }); return o.length ? o : ['See the Contact section below.']; }
+    };
+    function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+    var form = h('form', 'term-in'); form.innerHTML = '<span>R1#</span>'; var inp = h('input'); inp.type = 'text'; inp.setAttribute('aria-label', 'Type a command'); inp.placeholder = 'type help'; inp.autocomplete = 'off'; inp.autocapitalize = 'off'; inp.spellcheck = false; form.appendChild(inp);
+    var chips = h('div', 'term-chips'); ['help', 'show ip ospf neighbor', 'show skills', 'show projects', 'show contact', 'clear'].forEach(function (c) { var b = h('button', '', c); b.type = 'button'; b.addEventListener('click', function () { run(c); inp.focus({ preventScroll: true }); }); chips.appendChild(b); });
+    fig.insertBefore(form, cap); fig.insertBefore(chips, cap);
+    var hist = [], hp = 0;
+    function run(raw) {
+      var c = raw.trim().toLowerCase().replace(/\s+/g, ' '); if (!c) return;
+      hist.push(raw); hp = hist.length;
+      if (c === 'clear') { body.innerHTML = ''; return; }
+      var line = h('div', 'ln out'); line.innerHTML = '<span class="p">R1#</span> ' + esc(raw); body.appendChild(line);
+      var f = CMD[c], out = f ? f() : ['% Invalid input. Type <span class="h">help</span>.'];
+      out.forEach(function (o) { var l = h('div', 'ln out'); l.innerHTML = o; body.appendChild(l); });
+      body.scrollTop = body.scrollHeight;
+    }
+    form.addEventListener('submit', function (e) { e.preventDefault(); run(inp.value); inp.value = ''; });
+    inp.addEventListener('keydown', function (e) { if (e.key === 'ArrowUp' && hist.length) { e.preventDefault(); hp = Math.max(0, hp - 1); inp.value = hist[hp]; } else if (e.key === 'ArrowDown') { e.preventDefault(); hp = Math.min(hist.length, hp + 1); inp.value = hist[hp] || ''; } });
+    if (cap) cap.textContent = 'Example console output from the kind of lab I run. Type a command or tap one.';
   })();
 })();
 
