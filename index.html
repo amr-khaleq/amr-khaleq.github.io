@@ -605,6 +605,59 @@ html, body { overflow-x: clip; }
   .fd-main { padding: 14px; min-height: 0; }
 }
 
+/* network command center */
+.noc { background: radial-gradient(900px 500px at 70% 0, rgba(47, 123, 255, 0.12), transparent 70%), var(--bg); padding: 84px 0; }
+.noc .wrap { max-width: 1180px; }
+.noc-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.demo-badge { font: 500 0.72rem var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: #FFB547; border: 1px solid #FFB547; border-radius: 999px; padding: 6px 12px; margin-top: 6px; }
+.noc-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 26px 0 16px; }
+.kpi { border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(180deg, rgba(10, 29, 53, 0.9), rgba(6, 20, 34, 0.9)); padding: 14px 16px 12px; position: relative; overflow: hidden; }
+.kpi span { font: 500 0.68rem var(--font-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+.kpi b { display: block; font: 400 clamp(1.8rem, 3.6vw, 2.5rem)/1.1 var(--f-disp); letter-spacing: 0.01em; color: var(--ink-fg); margin-top: 4px; }
+.kpi b small { font: 500 0.8rem var(--font-mono); color: var(--muted); margin-left: 6px; letter-spacing: 0.05em; }
+.kpi.warn b { color: #FFB547; } .kpi.bad b { color: #FF6B6B; } .kpi.good b { color: #3DE0A0; }
+.kpi svg { position: absolute; right: 8px; bottom: 6px; width: 46%; height: 34px; opacity: 0.9; }
+.noc-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.noc-map { border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, #07162A, #050E1D); padding: 14px; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35); }
+#noc-svg { width: 100%; height: auto; display: block; }
+#noc-svg .lk { stroke: #2A5C8E; stroke-width: 3; fill: none; stroke-linecap: round; }
+#noc-svg .lk.down { stroke: #FF5A5A; stroke-dasharray: 5 6; opacity: 0.9; }
+#noc-svg .hit { stroke: transparent; stroke-width: 16; fill: none; cursor: pointer; }
+#noc-svg .hit:hover + .lk, #noc-svg .lk.hov { stroke: #3DD5FF; }
+#noc-svg .pth { stroke: #3DD5FF; stroke-width: 4; fill: none; stroke-linecap: round; stroke-dasharray: 8 10; animation: dash 0.7s linear infinite; filter: drop-shadow(0 0 6px #3DD5FF); }
+#noc-svg .pkt { fill: #fff; filter: drop-shadow(0 0 5px #3DD5FF); }
+#noc-svg .nd { cursor: pointer; }
+#noc-svg .nd rect.b { fill: #0C2542; stroke: #3DD5FF; stroke-width: 2; transition: fill 0.3s, stroke 0.3s; }
+#noc-svg .nd.down rect.b { stroke: #FF5A5A; fill: #2A0F18; }
+#noc-svg .nd.sel rect.b { fill: #12386A; stroke-width: 3.4; filter: drop-shadow(0 0 10px #3DD5FF); }
+#noc-svg .nd text { font: 600 12px var(--font-mono); fill: #EAF4FA; text-anchor: middle; pointer-events: none; }
+#noc-svg .nd .st { transition: fill 0.3s; }
+#noc-svg .nd:focus-visible rect.b { stroke: #fff; stroke-width: 3; }
+#noc-svg .tip { font: 500 10px var(--font-mono); fill: #7FA3BF; text-anchor: middle; }
+.noc-ctl { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.noc-ctl button { font: 500 0.8rem var(--font-mono); color: var(--ink-muted); background: rgba(11, 43, 71, 0.55); border: 1px solid var(--ink-line); border-radius: 999px; padding: 9px 14px; cursor: pointer; min-height: 40px; transition: all 0.2s; }
+.noc-ctl button:hover { color: var(--ink-fg); border-color: #3DD5FF; }
+.noc-ctl button.ok { color: #3DE0A0; border-color: #1E6B52; }
+.noc-ctl button[aria-pressed="true"] { background: linear-gradient(135deg, #3DD5FF, #4D8DFF); color: #03122A; border-color: transparent; }
+.noc-side { display: grid; gap: 14px; }
+.noc-dev, .noc-log { border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(180deg, #0A1D35, #061420); padding: 18px 20px; }
+.noc-dev h3 { font: 400 clamp(1.7rem, 3vw, 2.2rem)/1 var(--f-disp); text-transform: uppercase; letter-spacing: 0.01em; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.spill { font: 500 0.68rem var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; border-radius: 999px; padding: 4px 10px; border: 1px solid; }
+.spill.up { color: #3DE0A0; border-color: #1E6B52; } .spill.down { color: #FF6B6B; border-color: #7A2A2A; }
+.noc-dev .role { color: var(--muted); font-size: 0.9rem; margin: 6px 0 12px; }
+.bar { display: grid; grid-template-columns: 54px 1fr 42px; gap: 10px; align-items: center; font: 500 0.74rem var(--font-mono); color: var(--muted); margin: 7px 0; }
+.bar i { height: 7px; border-radius: 4px; background: #0E2A47; overflow: hidden; display: block; }
+.bar i em { display: block; height: 100%; background: linear-gradient(90deg, #2F7BFF, #3DD5FF); transition: width 0.6s; }
+.bar i em.hot { background: linear-gradient(90deg, #FFB547, #FF6B6B); }
+.ifs { margin-top: 12px; display: grid; gap: 6px; }
+.ifs div { display: flex; justify-content: space-between; font: 500 0.78rem var(--font-mono); color: var(--ink-muted); border-top: 1px solid var(--line); padding-top: 6px; }
+.ifs .u { color: #3DE0A0; } .ifs .d { color: #FF6B6B; }
+.pathline { margin-top: 12px; font: 500 0.76rem var(--font-mono); color: #8FE6FF; word-break: break-word; }
+.noc-log { height: 210px; overflow-y: auto; font: 400 0.74rem/1.55 var(--font-mono); color: #9DB8CC; padding: 12px 14px; }
+.noc-log div { white-space: pre-wrap; word-break: break-word; animation: rise 0.35s both; }
+.noc-log .t { color: #5A7B96; } .noc-log .e { color: #FF6B6B; } .noc-log .w { color: #FFB547; } .noc-log .g { color: #3DE0A0; }
+@media (max-width: 900px) { .noc-grid { grid-template-columns: 1fr; } .noc-kpis { grid-template-columns: 1fr 1fr; } }
+
 
 /* ===== Cyber Blue: deep navy + electric blue + cyan ===== */
 :root { --bg: #050E1D; --band: #07162A; --surface: #0A1D35; --line: #173A5E; --ink-accent: #3DD5FF; --accent: #3DD5FF; --c1: #2F7BFF; --c3: #2ED3B4; --pt-a: #2F7BFF; --pt-b: #3DD5FF; }
@@ -740,7 +793,36 @@ h2::after { background: linear-gradient(90deg, #2F7BFF, #3DD5FF) !important; }
     </div>
   </section>
 
-  <section id="journey" class="journey" aria-label="Packet journey">
+  <section id="noc" class="noc" aria-label="Network Command Center demo">
+    <div class="wrap">
+      <p class="eyebrow">R1# show noc</p>
+      <div class="noc-head">
+        <h2>Network Command Center</h2>
+        <span class="demo-badge">Demo &middot; simulated data</span>
+      </div>
+      <p class="sec-sub">A virtual network built from the devices in my labs. Click a device to inspect it, click a link to break it or fix it, and watch the paths and alerts react.</p>
+      <div class="noc-kpis" id="noc-kpis"></div>
+      <div class="noc-grid">
+        <div class="noc-map">
+          <svg id="noc-svg" viewBox="0 0 700 440" role="img" aria-label="Network topology: Internet, firewall, three routers, two Layer 3 and core switches, access switches and hosts"></svg>
+          <div class="noc-ctl">
+            <button type="button" data-sc="r12">Fail R1 to R2</button>
+            <button type="button" data-sc="fw">Fail firewall uplink</button>
+            <button type="button" data-sc="acc">Fail CORE to ACC-SW2</button>
+            <button type="button" data-sc="auto" id="noc-auto" aria-pressed="false">Auto demo</button>
+            <button type="button" data-sc="fix" class="ok">Recover all</button>
+          </div>
+        </div>
+        <div class="noc-side">
+          <div class="noc-dev" id="noc-dev" aria-live="polite"></div>
+          <div class="noc-log" id="noc-log" role="log" aria-label="Simulated event log"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+<section id="journey" class="journey" aria-label="Packet journey">
     <div class="wrap">
       <p class="eyebrow">R1# show dhcp lease</p>
       <h2>A packet's journey</h2>
@@ -2539,6 +2621,133 @@ h2::after { background: linear-gradient(90deg, #2F7BFF, #3DD5FF) !important; }
   }
   G.forEach(function (d, i) { var b = document.createElement('button'); b.type = 'button'; b.style.setProperty('--tc', d.col); b.innerHTML = '<i></i>' + d.k; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', function () { pick(i); if (window.__blip) window.__blip(500 + i * 60); }); tabs.appendChild(b); });
   pick(0);
+})();
+
+</script>
+<script>
+(function () {
+  var svg = document.getElementById('noc-svg'); if (!svg) return;
+  var NS = 'http://www.w3.org/2000/svg', reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+  function h(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
+  var N = {
+    INET: { x: 350, y: 34, w: 110, label: 'Internet', role: 'Upstream provider (demo)', ifs: ['Gi0/0'] },
+    FW1: { x: 350, y: 105, w: 84, label: 'FW1', role: 'Firewall: NAT, ACLs, site-to-site VPN', ifs: ['Gi0/0 outside', 'Gi0/1 inside'] },
+    R1: { x: 350, y: 180, w: 84, label: 'R1', role: 'Router: OSPF Area 0 backbone', ifs: ['Gi0/0', 'Gi0/1', 'Gi0/2', 'Gi0/3'] },
+    R2: { x: 160, y: 180, w: 84, label: 'R2', role: 'Router: area border router', ifs: ['Gi0/0', 'Gi0/1', 'Gi0/2'] },
+    R3: { x: 540, y: 180, w: 84, label: 'R3', role: 'Router: stub area', ifs: ['Gi0/0', 'Gi0/1', 'Gi0/2'] },
+    SRV: { x: 350, y: 265, w: 96, label: 'SRV1', role: 'Windows Server: DHCP, DNS, Active Directory', ifs: ['Eth0'] },
+    L3: { x: 160, y: 270, w: 100, label: 'L3-SW1', role: 'Layer 3 switch: HSRP groups 10, 20, 30', ifs: ['Gi0/1', 'Gi0/2', 'Gi0/3'] },
+    CORE: { x: 540, y: 270, w: 108, label: 'CORE-SW1', role: 'Core switch: primary root, LACP EtherChannel', ifs: ['Gi0/1', 'Gi0/2', 'Gi0/3'] },
+    ACC1: { x: 160, y: 355, w: 100, label: 'ACC-SW1', role: 'Access switch: VLANs, VTP', ifs: ['Gi0/1', 'Fa0/1', 'Fa0/2'] },
+    ACC2: { x: 540, y: 355, w: 100, label: 'ACC-SW2', role: 'Access switch: VLANs, PortFast', ifs: ['Gi0/1', 'Fa0/1', 'Fa0/2'] },
+    PC1: { x: 100, y: 415, w: 56, label: 'PC1', role: 'Host in VLAN 10', ifs: ['Eth0'], host: 1 },
+    PC2: { x: 220, y: 415, w: 56, label: 'PC2', role: 'Host in VLAN 20', ifs: ['Eth0'], host: 1 },
+    PC3: { x: 480, y: 415, w: 56, label: 'PC3', role: 'Host in VLAN 30', ifs: ['Eth0'], host: 1 },
+    PC4: { x: 600, y: 415, w: 56, label: 'PC4', role: 'Host in VLAN 40', ifs: ['Eth0'], host: 1 }
+  };
+  var L = [
+    ['INET', 'FW1'], ['FW1', 'R1'], ['R1', 'R2'], ['R1', 'R3'], ['R2', 'R3', 'M 160 158 Q 350 90 540 158'], ['R1', 'SRV'], ['R2', 'L3'], ['R3', 'CORE'],
+    ['L3', 'CORE', 'M 210 285 Q 350 330 488 285'], ['L3', 'ACC1'], ['CORE', 'ACC2'], ['ACC1', 'PC1'], ['ACC1', 'PC2'], ['ACC2', 'PC3'], ['ACC2', 'PC4']
+  ].map(function (l, i) { return { id: i, a: l[0], b: l[1], d: l[2], down: false }; });
+  var ids = Object.keys(N), sel = 'R1';
+  function pos(k) { return N[k]; }
+  function lpath(l) { if (l.d) return l.d; var a = pos(l.a), b = pos(l.b); return 'M ' + a.x + ' ' + (a.y + 14) + ' L ' + b.x + ' ' + (b.y - 14); }
+  var gl = el('g', {}, svg), gp = el('g', {}, svg), gn = el('g', {}, svg), lk = [];
+  L.forEach(function (l) {
+    var g = el('g', {}, gl), hit = el('path', { class: 'hit', d: lpath(l) }, g), line = el('path', { class: 'lk', d: lpath(l) }, g);
+    hit.addEventListener('click', function () { l.down = !l.down; log(l.down ? 'down' : 'up', l); refresh(); });
+    hit.addEventListener('mouseenter', function () { line.classList.add('hov'); }); hit.addEventListener('mouseleave', function () { line.classList.remove('hov'); });
+    l.el = line;
+  });
+  var nodeEl = {};
+  ids.forEach(function (k) {
+    var n = N[k], g = el('g', { class: 'nd', tabindex: 0, role: 'button', 'aria-label': n.label + ' details' }, gn), w = n.w, hgt = 28;
+    el('rect', { class: 'b', x: n.x - w / 2, y: n.y - 14, width: w, height: hgt, rx: n.host ? 14 : 7 }, g);
+    var t = el('text', { x: n.x, y: n.y + 4 }, g); t.textContent = n.label;
+    el('circle', { class: 'st', cx: n.x + w / 2 - 7, cy: n.y - 7, r: 4, fill: '#3DE0A0' }, g);
+    g.addEventListener('click', function () { sel = k; refresh(); }); g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sel = k; refresh(); } });
+    nodeEl[k] = g; n.cpu = 12 + Math.random() * 30; n.mem = 28 + Math.random() * 35; n.up0 = Date.now() - (3 + Math.random() * 40) * 3600e3;
+  });
+  var tip = el('text', { class: 'tip', x: 350, y: 436 }, svg); tip.textContent = '';
+  var pkts = [];
+  function adj(k) { var o = []; L.forEach(function (l) { if (!l.down) { if (l.a === k) o.push([l.b, l]); else if (l.b === k) o.push([l.a, l]); } }); return o; }
+  function bfs() { var prev = { INET: null }, q = ['INET']; while (q.length) { var c = q.shift(); adj(c).forEach(function (p) { if (!(p[0] in prev)) { prev[p[0]] = [c, p[1]]; q.push(p[0]); } }); } return prev; }
+  var reach = {};
+  /* log */
+  var logEl = document.getElementById('noc-log');
+  function now() { var d = new Date(); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) + ':' + ('0' + d.getSeconds()).slice(-2); }
+  function put(cls, txt) { var d = h('div'); d.innerHTML = '<span class="t">' + now() + '</span> <span class="' + cls + '">' + txt + '</span>'; logEl.appendChild(d); while (logEl.children.length > 60) logEl.removeChild(logEl.firstChild); logEl.scrollTop = logEl.scrollHeight; }
+  function log(kind, l) {
+    var a = N[l.a].label, b = N[l.b].label;
+    if (kind === 'down') { put('e', '%LINK-3-UPDOWN: ' + a + ' to ' + b + ' changed state to down'); put('w', '%OSPF-5-ADJCHG: ' + a + ' - ' + b + ' from FULL to DOWN, Neighbor Down: interface down'); }
+    else { put('g', '%LINK-3-UPDOWN: ' + a + ' to ' + b + ' changed state to up'); put('g', '%OSPF-5-ADJCHG: ' + a + ' - ' + b + ' from LOADING to FULL, Loading Done'); }
+  }
+  /* kpis */
+  var kp = document.getElementById('noc-kpis'), K = {};
+  [['up', 'Devices up'], ['links', 'Links up'], ['alerts', 'Active alerts'], ['tp', 'Throughput']].forEach(function (a) { var d = h('div', 'kpi'); d.innerHTML = '<span>' + a[1] + '</span><b></b>'; if (a[0] === 'tp') { var s = el('svg', { viewBox: '0 0 100 34', 'aria-hidden': 'true' }); s.appendChild(el('polyline', { fill: 'none', stroke: '#3DD5FF', 'stroke-width': 2, points: '' })); d.appendChild(s); K.spark = s.firstChild; } kp.appendChild(d); K[a[0]] = d; });
+  var tpHist = []; for (var i0 = 0; i0 < 24; i0++) tpHist.push(300);
+  var tpBase = 320;
+  function kpi() {
+    var upN = ids.filter(function (k) { return reach[k]; }).length, linksUp = L.filter(function (l) { return !l.down; }).length, alerts = (ids.length - upN) + L.length - linksUp;
+    K.up.querySelector('b').innerHTML = upN + '<small>/ ' + ids.length + '</small>'; K.up.className = 'kpi ' + (upN === ids.length ? 'good' : 'bad');
+    K.links.querySelector('b').innerHTML = linksUp + '<small>/ ' + L.length + '</small>'; K.links.className = 'kpi ' + (linksUp === L.length ? 'good' : 'warn');
+    K.alerts.querySelector('b').textContent = alerts; K.alerts.className = 'kpi ' + (alerts ? 'bad' : 'good');
+    var cur = tpHist[tpHist.length - 1]; K.tp.querySelector('b').innerHTML = Math.round(cur) + '<small>Mbps</small>'; K.tp.className = 'kpi';
+    var mx = 700; K.spark.setAttribute('points', tpHist.map(function (v, i) { return (i * 100 / (tpHist.length - 1)).toFixed(1) + ',' + (32 - Math.min(30, v / mx * 30)).toFixed(1); }).join(' '));
+  }
+  /* device panel */
+  var dev = document.getElementById('noc-dev');
+  function panel() {
+    var n = N[sel], up = reach[sel], prev = bfs(), path = [], c = sel;
+    while (c && prev[c]) { path.unshift(N[c].label); c = prev[c][0]; } if (up) path.unshift(N.INET.label);
+    var upt = Math.floor((Date.now() - n.up0) / 3600e3), cpu = up ? n.cpu : 0, mem = up ? n.mem : 0;
+    var nb = []; L.forEach(function (l) { if (l.a === sel || l.b === sel) nb.push(l); });
+    var rows = nb.map(function (l, i) { var o = l.a === sel ? l.b : l.a, isUp = !l.down && up; return '<div><span>' + (n.ifs[i] || 'Gi0/' + i) + ' to ' + N[o].label + '</span><span class="' + (isUp ? 'u' : 'd') + '">' + (isUp ? 'up' : 'down') + '</span></div>'; }).join('');
+    dev.innerHTML = '<h3>' + n.label + ' <span class="spill ' + (up ? 'up' : 'down') + '">' + (up ? 'online' : 'unreachable') + '</span></h3><p class="role">' + n.role + '</p>' +
+      '<div class="bar"><span>CPU</span><i><em class="' + (cpu > 70 ? 'hot' : '') + '" style="width:' + cpu + '%"></em></i><span>' + Math.round(cpu) + '%</span></div>' +
+      '<div class="bar"><span>Memory</span><i><em style="width:' + mem + '%"></em></i><span>' + Math.round(mem) + '%</span></div>' +
+      '<div class="bar"><span>Uptime</span><i><em style="width:' + Math.min(100, upt / 48 * 100) + '%"></em></i><span>' + (up ? upt + 'h' : '0h') + '</span></div>' +
+      '<div class="ifs">' + rows + '</div><p class="pathline">' + (up ? 'Path: ' + path.join(' > ') : 'No path from the Internet') + '</p>';
+  }
+  function refresh() {
+    var prev = bfs(); reach = {}; Object.keys(prev).forEach(function (k) { reach[k] = true; });
+    L.forEach(function (l) { l.el.classList.toggle('down', l.down); });
+    ids.forEach(function (k) { var g = nodeEl[k], up = !!reach[k]; g.classList.toggle('down', !up); g.classList.toggle('sel', k === sel); g.querySelector('.st').setAttribute('fill', up ? '#3DE0A0' : '#FF5A5A'); });
+    /* highlighted path to selected device */
+    gp.innerHTML = ''; pkts = [];
+    if (reach[sel] && sel !== 'INET') {
+      var c = sel, segs = []; while (prev[c]) { segs.push(prev[c][1]); c = prev[c][0]; }
+      segs.forEach(function (l) { el('path', { class: 'pth', d: lpath(l) }, gp); });
+      if (!reduce) { var pc = el('circle', { class: 'pkt', r: 5 }, gp); var lastSeg = segs.slice().reverse(); var dpath = lastSeg.map(function (l, i) { var from = i === 0 ? 'INET' : null; return l; });
+        var d = ''; var cur = 'INET'; lastSeg.forEach(function (l) { var fwd = l.a === cur; var a = N[l.a], b = N[l.b], pa = lpath(l); if (!fwd) { pa = revPath(l); } d += (d ? ' ' : '') + pa.replace(/^M/, d ? 'L' : 'M'); cur = fwd ? l.b : l.a; });
+        el('animateMotion', { dur: Math.max(2, lastSeg.length * 0.7) + 's', repeatCount: 'indefinite', path: d }, pc); }
+    }
+    kpi(); panel();
+  }
+  function revPath(l) { if (l.d) { var m = l.d.match(/M ([\d.]+) ([\d.]+) Q ([\d.]+) ([\d.]+) ([\d.]+) ([\d.]+)/); return 'M ' + m[5] + ' ' + m[6] + ' Q ' + m[3] + ' ' + m[4] + ' ' + m[1] + ' ' + m[2]; } var a = N[l.a], b = N[l.b]; return 'M ' + b.x + ' ' + (b.y - 14) + ' L ' + a.x + ' ' + (a.y + 14); }
+  /* scenarios */
+  function find(a, b) { return L.filter(function (l) { return (l.a === a && l.b === b) || (l.a === b && l.b === a); })[0]; }
+  function fail(a, b) { var l = find(a, b); if (!l.down) { l.down = true; log('down', l); } }
+  var auto = null, ab = document.getElementById('noc-auto');
+  function fixAll() { L.forEach(function (l) { if (l.down) { l.down = false; log('up', l); } }); }
+  document.querySelector('.noc-ctl').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return; var s = b.getAttribute('data-sc');
+    if (s === 'auto') { if (auto) { clearInterval(auto); auto = null; ab.setAttribute('aria-pressed', 'false'); ab.textContent = 'Auto demo'; } else { ab.setAttribute('aria-pressed', 'true'); ab.textContent = 'Stop demo'; var cand = [['R1', 'R2'], ['CORE', 'ACC2'], ['R1', 'R3'], ['L3', 'ACC1'], ['FW1', 'R1']], n = 0; auto = setInterval(function () { fixAll(); if (n % 2 === 0) { var p = cand[(n / 2) % cand.length]; fail(p[0], p[1]); } n++; refresh(); }, 3600); } return; }
+    if (auto) { clearInterval(auto); auto = null; ab.setAttribute('aria-pressed', 'false'); ab.textContent = 'Auto demo'; }
+    if (s === 'r12') fail('R1', 'R2'); else if (s === 'fw') fail('INET', 'FW1'); else if (s === 'acc') fail('CORE', 'ACC2'); else if (s === 'fix') fixAll();
+    refresh();
+  });
+  /* ambient simulation */
+  var INFO = ['%SYS-5-CONFIG_I: Configured from console by admin', '%HSRP-5-STATECHANGE: Vlan10 Grp 10 state Standby -> Active', '%SPANTREE-6-PORT_STATE: Port Gi0/2 instance 10 moving to forwarding', '%DHCPD-6-ASSIGN: lease assigned to a client', '%SEC-6-IPACCESSLOGP: list 100 denied a packet', '%LINEPROTO-5-UPDOWN: Line protocol on Gi0/1 changed state to up'];
+  setInterval(function () {
+    ids.forEach(function (k) { var n = N[k]; n.cpu = Math.max(4, Math.min(88, n.cpu + (Math.random() - 0.5) * 8)); n.mem = Math.max(15, Math.min(90, n.mem + (Math.random() - 0.5) * 3)); });
+    var fwUp = !find('INET', 'FW1').down && !find('FW1', 'R1').down; tpBase = Math.max(120, Math.min(640, tpBase + (Math.random() - 0.5) * 70));
+    tpHist.push(fwUp ? tpBase : 0); tpHist.shift(); kpi(); panel();
+  }, 1500);
+  setInterval(function () { put('', INFO[Math.floor(Math.random() * INFO.length)]); }, 4200);
+  put('g', '%SYS-5-RESTART: demo network started (simulated data)');
+  refresh();
 })();
 
 </script>
